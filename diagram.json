@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": -14.2,
+      "left": -284,
+      "rotate": 90,
+      "attrs": { "color": "#deb953" }
+    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 19.2, "left": -23.96, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -18.9, "left": 177, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 167.02, "left": 165.52, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:0", "bb1:41t.c", "", [ "$bb" ] ],
+    [ "esp:2", "bb1:42t.c", "", [ "$bb" ] ],
+    [ "esp:4", "bb1:40t.c", "", [ "$bb" ] ],
+    [ "esp:5", "bb1:37t.c", "", [ "$bb" ] ],
+    [ "esp:15", "bb1:43t.c", "", [ "$bb" ] ],
+    [ "esp:16", "bb1:39t.c", "", [ "$bb" ] ],
+    [ "esp:17", "bb1:38t.c", "", [ "$bb" ] ],
+    [ "esp:18", "bb1:36t.c", "", [ "$bb" ] ],
+    [ "esp:19", "bb1:35t.c", "", [ "$bb" ] ],
+    [ "esp:21", "bb1:33t.c", "", [ "$bb" ] ],
+    [ "esp:22", "bb1:30t.c", "", [ "$bb" ] ],
+    [ "esp:23", "bb1:29t.c", "", [ "$bb" ] ],
+    [ "esp:GND.2", "bb1:28t.c", "", [ "$bb" ] ],
+    [ "esp:TX", "bb1:31t.c", "", [ "$bb" ] ],
+    [ "esp:RX", "bb1:32t.c", "", [ "$bb" ] ],
+    [ "esp:GND.3", "bb1:34t.c", "", [ "$bb" ] ],
+    [ "esp:D1", "bb1:44t.c", "", [ "$bb" ] ],
+    [ "esp:D0", "bb1:45t.c", "", [ "$bb" ] ],
+    [ "esp:CLK", "bb1:46t.c", "", [ "$bb" ] ],
+    [ "imu1:SDA", "esp:21", "green", [ "v-48", "h-9.52" ] ],
+    [ "imu1:SCL", "esp:22", "green", [ "v-57.6", "h-115.12", "v-48" ] ],
+    [ "imu1:VCC", "esp:5V", "red", [ "v-48", "h-134.32", "v115.2", "h-134.4", "v-19.2", "h9.6" ] ],
+    [ "esp:CMD", "bb1:bp.40", "green", [ "h0" ] ],
+    [ "bb1:bp.40", "imu1:GND", "green", [ "h154.5", "v-96.8", "h115.2" ] ],
+    [ "dht1:VCC", "esp:5V", "red", [ "v-86.4", "h-278.4", "v220.8" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v0", "h-105.6", "v-48", "h-38.4" ] ]
+  ],
+  "dependencies": {}
+}
